@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Data / weights / runs
+03_reproduction/data/*
+!03_reproduction/data/README.md
+03_reproduction/checkpoints/*
+!03_reproduction/checkpoints/README.md
+03_reproduction/runs/
+04_improvement/runs/
+04_improvement/checkpoints/
+
+# LaTeX
+05_report/build/
+05_report/*.aux
+05_report/*.log
+05_report/*.out
+05_report/*.bbl
+05_report/*.blg
+05_report/*.synctex.gz
+05_report/*.toc
+
+# External code
+02_external/dino_wm/
+
+# OS
+.DS_Store
+Thumbs.db
