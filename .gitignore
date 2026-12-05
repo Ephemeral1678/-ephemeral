@@ -23,8 +23,6 @@ __pycache__/
 05_report/*.synctex.gz
 05_report/*.toc
 
-# External code
-02_external/dino_wm/
 
 # OS
 .DS_Store
