@@ -1,0 +1,3 @@
+task,protocol,seeds,paper_success_rate,reproduction_successes,reproduction_total,reproduction_success_rate,gap,paper_source,notes
+Push-T,"released protocol: max 75 env steps (3 MPC rounds of 25, early stop on success)",99-148,0.90,45,50,0.90,0.00,"DINO-WM, ICML 2025, Table 1 (PushT success rate)",Same 50 fixed seeds as the benchmark; cumulative successes at 25/50/75 env steps are 44/45/45.
+Push-T,first MPC round of the released run (25 env steps; improvement original baseline),99-148,,44,50,0.88,,not applicable: the paper reports the released protocol,Same 50 fixed seeds; one CEM plan executing 5 model steps; not the 5-round short-MPC benchmark mode.

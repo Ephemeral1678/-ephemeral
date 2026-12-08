@@ -69,6 +69,22 @@ def pad_actions(actions: torch.Tensor, horizon: int = HORIZON) -> torch.Tensor:
     return torch.cat([actions, pad], dim=-2)
 
 
+def _match_batch(feature: torch.Tensor, batch_size: int) -> torch.Tensor:
+    """Broadcast a singleton context batch to the candidate batch size.
+
+    Offline samples repeat the start/goal context once per prefix, while
+    online CEM scores one shared context against many candidate rollouts.
+    Expanding batch-1 context keeps both paths on the same feature contract.
+    """
+    if feature.shape[0] == batch_size:
+        return feature
+    if feature.shape[0] == 1:
+        return feature.expand(batch_size, *feature.shape[1:])
+    raise ValueError(
+        f"Cannot broadcast feature batch {feature.shape[0]} to candidate batch {batch_size}"
+    )
+
+
 def build_risk_input(features: dict) -> torch.Tensor:
     """Concatenate feature blocks in the canonical ``FEATURE_SPEC`` order."""
     return torch.cat([features[name] for name, _ in FEATURE_SPEC], dim=-1)
@@ -87,14 +103,17 @@ def risk_features(
 
     ``actions`` has shape (..., t, ACTION_DIM) with t <= HORIZON and is zero
     padded to HORIZON steps; the remaining blocks are already pooled/flat.
+    Start/goal blocks with a singleton batch are expanded to the candidate
+    batch size so one context can be scored against many candidates.
     """
+    batch_size = predicted_visual.shape[0]
     actions = pad_actions(actions)
     return {
-        "start_visual": start_visual,
-        "goal_visual": goal_visual,
+        "start_visual": _match_batch(start_visual, batch_size),
+        "goal_visual": _match_batch(goal_visual, batch_size),
         "predicted_visual": predicted_visual,
-        "start_proprio": start_proprio,
-        "goal_proprio": goal_proprio,
+        "start_proprio": _match_batch(start_proprio, batch_size),
+        "goal_proprio": _match_batch(goal_proprio, batch_size),
         "predicted_proprio": predicted_proprio,
         "actions": actions.flatten(-2),
     }

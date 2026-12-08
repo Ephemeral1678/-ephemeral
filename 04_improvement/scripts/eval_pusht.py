@@ -18,6 +18,47 @@ CHECK_INTERVAL = 5
 GROUPS = ("original", "risk_only", "fixed_short", "full")
 
 
+def validate_risk_args(groups, risk_checkpoint, risk_weight, risk_threshold):
+    """Return a parser error message for invalid risk group combinations.
+
+    Kept pure so validation can run before the checkpoint is loaded (and
+    before the expensive evaluation imports in ``main``).
+    """
+    if "full" in groups:
+        if risk_checkpoint is None:
+            return "the full group requires --risk-checkpoint"
+        if risk_threshold is None:
+            return "the full group requires --risk-threshold"
+    if "risk_only" in groups and risk_weight > 0 and risk_checkpoint is None:
+        return "risk_only with --risk-weight > 0 requires --risk-checkpoint"
+    return None
+
+
+def check_first_plan_consistency(results, risk_weight):
+    """Check paired groups only for groups that actually ran.
+
+    ``results`` is the dict produced in ``perform_planning``; using its keys
+    (rather than the requested group list) keeps subset runs such as
+    ``--groups risk_only`` from raising ``KeyError``.
+    """
+    if not results:
+        return
+    if risk_weight == 0.0:
+        first = next(iter(results.values()))["first_plan_sha256"]
+        for name, result in results.items():
+            if result["first_plan_sha256"] != first:
+                raise AssertionError(
+                    f"Zero risk weight must reproduce the original first plan; {name} differs"
+                )
+        return
+    for left, right in (("original", "fixed_short"), ("risk_only", "full")):
+        if left in results and right in results:
+            if results[left]["first_plan_sha256"] != results[right]["first_plan_sha256"]:
+                raise AssertionError(
+                    f"First CEM plan mismatch between {left} and {right}"
+                )
+
+
 def encode_obs_pooled(wm, preprocessor, device, obs):
     """Encode an observation and pool its final visual/proprio features."""
     from risk_head import pool_visual
@@ -184,6 +225,16 @@ def main():
     parser.add_argument("--groups", default=",".join(GROUPS),
                         help="Comma-separated subset of original,risk_only,fixed_short,full")
     args = parser.parse_args()
+    selected_groups = [g for g in args.groups.split(",") if g]
+    for g in selected_groups:
+        if g not in GROUPS:
+            parser.error(f"Unknown group {g!r}; expected one of {GROUPS}")
+    validation_error = validate_risk_args(
+        selected_groups, args.risk_checkpoint, args.risk_weight, args.risk_threshold
+    )
+    if validation_error:
+        parser.error(validation_error)
+
     target_path = args.target.resolve()
     with target_path.open("rb") as file:
         target = pickle.load(file)
@@ -205,11 +256,6 @@ def main():
     from omegaconf import OmegaConf
     import plan
     from risk_head import RiskHeadBundle
-
-    selected_groups = [g for g in args.groups.split(",") if g]
-    for g in selected_groups:
-        if g not in GROUPS:
-            parser.error(f"Unknown group {g!r}; expected one of {GROUPS}")
 
     risk_bundle = None
     if risk_checkpoint:
@@ -245,17 +291,7 @@ def main():
                     risk_bundle=group_bundle, risk_weight=weight,
                     risk_threshold=threshold, adaptive=spec["adaptive"],
                 )
-            # With a zero risk weight every group must plan the identical first CEM plan.
-            if args.risk_weight == 0.0:
-                first = results[selected_groups[0]]["first_plan_sha256"]
-                for name in selected_groups[1:]:
-                    if results[name]["first_plan_sha256"] != first:
-                        raise AssertionError(
-                            "Zero risk weight must reproduce the original first plan across groups"
-                        )
-            else:
-                assert results["original"]["first_plan_sha256"] == results["fixed_short"]["first_plan_sha256"]
-                assert results["risk_only"]["first_plan_sha256"] == results["full"]["first_plan_sha256"]
+            check_first_plan_consistency(results, args.risk_weight)
             result = {"seed": args.seed, "task": target_path.parent.name,
                       "target": str(target_path), "target_verified": True,
                       "budget": BUDGET, "success_check_interval": CHECK_INTERVAL,

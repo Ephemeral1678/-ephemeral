@@ -28,6 +28,7 @@
 ## 文件与复核方法
 
 - [原始证据包](pusht_failure_evidence_20261205.zip)包括原始 `summary.json`、`runner.log` 以及 8 个案例的 `logs.json`、运行配置、轨迹 PNG 和视频。SHA-256 为 `a08d0280836890b514dd57f7227b39e3cb530747b2388f3d87d1ff42f17bc423`。
+- 从证据包提取的 `summary.json` 与 `runner.log` 见 [`../pusht_released_50/`](../pusht_released_50/)。
 - [全部 50 例首轮指标 CSV](pusht_25step_metrics.csv)中，失败案例的 25 步指标取对应 `logs.json` 的首条 `mpc/` 记录。通过案例 25 步时即停止，指标取 `summary.json` 中重放同一动作序列得到的 `final_eval/` 记录。`mean_div_visual_emb` 是预测与实际的视觉特征 L2 差值。`mean_proprio_dist` 是实际与目标的本体感知距离，包含推杆速度分量。
 - [逐例画面对比](../../../05_report/figures/pusht_failure_comparison.png)取 `plan0.png`、`plan1.png`、`plan2.png`，分别对应累计 25、50、75 步。第一行是模拟器实际画面，第二行是模型解码画面，最右一列是目标画面。灰蓝色 T 为积木，蓝点为推杆。目标列里灰蓝色积木和蓝点的位置才是这次测试的目标状态，绿色 T 是环境渲染中的参考图形。裁切沿用上游渲染亮度。
 - [量化对比图](../../../05_report/figures/pusht_failure_metrics.png)左图使用 6 例逐轮 `mpc/mean_state_dist`，绿色星号标出种子 125 通过。右图使用 50 例 25 步视觉预测偏差，横线为组内中位数，散点横向位置略作错开。
