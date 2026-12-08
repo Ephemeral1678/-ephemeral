@@ -1,0 +1,52 @@
+{
+  "checkpoint": "04_improvement/checkpoints/risk_head/p90",
+  "calibration_episodes": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+  ],
+  "num_calibration_samples": 720,
+  "tau": 0.9,
+  "coverage": 0.7736111111111111,
+  "risk_target_spearman": 0.5043779680509998,
+  "risk_error_spearman": 0.4981810664501024,
+  "predicted_observed_spearman": 0.9787963757870897,
+  "risk_summary": {
+    "min": -0.0051372721791267395,
+    "max": 0.5502373576164246,
+    "mean": 0.11773062497377396,
+    "p50": 0.11474873870611191,
+    "p90": 0.19349340498447418
+  },
+  "target_summary": {
+    "min": 0.0,
+    "max": 0.8389507532119751,
+    "mean": 0.07685060799121857,
+    "p90": 0.1657156050205231
+  },
+  "lambda_search": {
+    "0.0": 0.9787963757870897,
+    "0.05": 0.9793109890524399,
+    "0.1": 0.9798953844745665,
+    "0.3": 0.981225441063298,
+    "0.5": 0.9816863473058907,
+    "1.0": 0.9784944043945429,
+    "2.0": 0.9589437299498369
+  },
+  "best_lambda_gain": 0.0028899715188009933,
+  "min_gain": 0.02,
+  "locked_lambda": 0.0,
+  "lock_reason": "best lambda 0.5 improves Spearman by 0.0029, below the 0.02 noise floor; risk adds no reliable value over lambda=0",
+  "threshold_quantile": 0.9,
+  "locked_threshold": 0.19349340498447418,
+  "trigger_rate_at_threshold": 0.1
+}
