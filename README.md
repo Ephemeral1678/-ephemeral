@@ -1,6 +1,6 @@
 # DINO-WM 复现与不确定性感知规划改进
 
-单人课程设计项目。基于冻结 DINOv2 特征的 world model（DINO-WM），复现 Push-T 上的零样本规划，并在其基础上实现不确定性感知的 CEM 规划（UA-CEM）。
+基于冻结 DINOv2 特征的 world model（DINO-WM），复现 Push-T 上的零样本规划，并在其基础上实现不确定性感知的 CEM 规划（UA-CEM）。
 
 ## 目录
 
@@ -39,4 +39,3 @@ bibtex main
 xelatex main.tex
 xelatex main.tex
 ```
-#测试推送
