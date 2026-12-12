@@ -90,7 +90,8 @@
       "success_rate": 0.86,
       "avg_rounds": 1,
       "total_replans": 0,
-      "avg_replans": 0.0
+      "avg_replans": 0.0,
+      "total_risk_threshold_exceedances": 0
     },
     "risk_only_l0": {
       "n_valid": 50,
@@ -98,23 +99,26 @@
       "success_rate": 0.86,
       "avg_rounds": 1,
       "total_replans": 0,
-      "avg_replans": 0.0
+      "avg_replans": 0.0,
+      "total_risk_threshold_exceedances": 0
     },
     "fixed_short": {
       "n_valid": 50,
       "success_count": 46,
       "success_rate": 0.92,
       "avg_rounds": 4.8,
-      "total_replans": 0,
-      "avg_replans": 0.0
+      "total_replans": 190,
+      "avg_replans": 3.8,
+      "total_risk_threshold_exceedances": 0
     },
     "full_l0": {
       "n_valid": 50,
       "success_count": 44,
       "success_rate": 0.88,
       "avg_rounds": 3.8,
-      "total_replans": 173,
-      "avg_replans": 3.46
+      "total_replans": 140,
+      "avg_replans": 2.8,
+      "total_risk_threshold_exceedances": 173
     },
     "risk_only_l05": {
       "n_valid": 50,
@@ -122,15 +126,17 @@
       "success_rate": 0.88,
       "avg_rounds": 1,
       "total_replans": 0,
-      "avg_replans": 0.0
+      "avg_replans": 0.0,
+      "total_risk_threshold_exceedances": 0
     },
     "full_l05": {
       "n_valid": 50,
       "success_count": 44,
       "success_rate": 0.88,
       "avg_rounds": 3.48,
-      "total_replans": 152,
-      "avg_replans": 3.04
+      "total_replans": 124,
+      "avg_replans": 2.48,
+      "total_risk_threshold_exceedances": 152
     }
   },
   "pairings": {
