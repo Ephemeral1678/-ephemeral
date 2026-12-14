@@ -1,0 +1,71 @@
+{
+  "checkpoint": "04_improvement/checkpoints/risk_head/p90",
+  "target_coverage": 0.9,
+  "offset": 0.03614538908004761,
+  "calibration_episodes": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+  ],
+  "heldout_episodes": [
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115
+  ],
+  "calibration": {
+    "samples": 720,
+    "coverage_before": 0.7736111111111111,
+    "coverage_after": 0.9
+  },
+  "heldout": {
+    "samples": 720,
+    "coverage_before": 0.8444444444444444,
+    "coverage_after": 0.9138888888888889
+  },
+  "heldout_by_horizon": {
+    "1": {
+      "samples": 144,
+      "coverage_before": 0.7708333333333334,
+      "coverage_after": 0.8819444444444444
+    },
+    "2": {
+      "samples": 144,
+      "coverage_before": 0.8263888888888888,
+      "coverage_after": 0.9027777777777778
+    },
+    "3": {
+      "samples": 144,
+      "coverage_before": 0.8819444444444444,
+      "coverage_after": 0.9583333333333334
+    },
+    "4": {
+      "samples": 144,
+      "coverage_before": 0.8680555555555556,
+      "coverage_after": 0.9166666666666666
+    },
+    "5": {
+      "samples": 144,
+      "coverage_before": 0.875,
+      "coverage_after": 0.9097222222222222
+    }
+  },
+  "heldout_met_target": true
+}
