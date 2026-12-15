@@ -1,0 +1,99 @@
+{
+  "scope": "threshold-sensitive diagnostic subset",
+  "rescued": [],
+  "degraded": [],
+  "extra_planning_rounds": 30,
+  "per_seed": [
+    {
+      "seed": 99,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 1,
+      "rounds_after": 5
+    },
+    {
+      "seed": 100,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 1,
+      "rounds_after": 5
+    },
+    {
+      "seed": 103,
+      "success_before": false,
+      "success_after": false,
+      "rounds_before": 1,
+      "rounds_after": 2
+    },
+    {
+      "seed": 108,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 2,
+      "rounds_after": 3
+    },
+    {
+      "seed": 124,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 1,
+      "rounds_after": 4
+    },
+    {
+      "seed": 127,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 1,
+      "rounds_after": 5
+    },
+    {
+      "seed": 128,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 3,
+      "rounds_after": 4
+    },
+    {
+      "seed": 129,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 4,
+      "rounds_after": 5
+    },
+    {
+      "seed": 130,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 2,
+      "rounds_after": 5
+    },
+    {
+      "seed": 133,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 3,
+      "rounds_after": 5
+    },
+    {
+      "seed": 135,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 3,
+      "rounds_after": 5
+    },
+    {
+      "seed": 136,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 2,
+      "rounds_after": 5
+    },
+    {
+      "seed": 146,
+      "success_before": true,
+      "success_after": true,
+      "rounds_before": 4,
+      "rounds_after": 5
+    }
+  ]
+}
