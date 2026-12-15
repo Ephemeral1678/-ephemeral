@@ -236,8 +236,23 @@ def main():
         parser.error(validation_error)
 
     target_path = args.target.resolve()
-    with target_path.open("rb") as file:
-        target = pickle.load(file)
+    if target_path.suffix == ".npz":
+        import torch
+        from pusht_snapshot import load_snapshot
+        target = load_snapshot(target_path)
+        target["gt_actions"] = torch.from_numpy(target["gt_actions"])
+    else:
+        with target_path.open("rb") as file:
+            target = pickle.load(file)
+    version = "v3" if "hard_v3" in target else "v2"
+    hard = target.get(f"hard_{version}")
+    if hard is not None:
+        manifest = ROOT / f"04_improvement/results/pusht_hard_{version}/manifest.json"
+        entries = json.loads(manifest.read_text())["tasks"]
+        digest = hashlib.sha256(target_path.read_bytes()).hexdigest()
+        if hard["seed"] != args.seed or not any(
+                e["seed"] == args.seed and e["sha256"] == digest for e in entries):
+            raise ValueError("Hard task seed or target does not match the frozen manifest")
     output = args.output.resolve()
     risk_checkpoint = args.risk_checkpoint.resolve() if args.risk_checkpoint else None
     output.mkdir(parents=True, exist_ok=True)
@@ -269,6 +284,21 @@ def main():
     }
 
     class PairedWorkspace(plan.PlanWorkspace):
+        def sample_traj_segment_from_dset(self, traj_len):
+            if hard is None:
+                return super().sample_traj_segment_from_dset(traj_len)
+            if version == "v3":
+                if traj_len != BUDGET + 1:
+                    raise ValueError("Expected 25 synthetic actions")
+                # Upstream regenerates the goal, then dump_targets checks the snapshot.
+                actions = target["gt_actions"].reshape(BUDGET, 2)
+                return [{}], [target["state_0"]], [actions], [{"shape": "T"}]
+            i, t = hard["episode"], hard["offset"]
+            if traj_len != BUDGET + 1 or t + traj_len > self.dset.get_seq_length(i):
+                raise ValueError("Invalid hard v2 window")
+            obs, acts, states, info = self.dset.get_frames(i, range(t, t + traj_len))
+            return [obs], [states.numpy()], [acts[:-1]], [info]
+
         def dump_targets(self):
             for key in ("state_0", "state_g", "gt_actions"):
                 np.testing.assert_array_equal(getattr(self, key), target[key], err_msg=key)
