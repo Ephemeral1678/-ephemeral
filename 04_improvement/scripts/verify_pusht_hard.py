@@ -45,7 +45,8 @@ def make_env():
 
 def main():
     folder = ROOT / "04_improvement/results/pusht_hard_v3"
-    manifest = (folder / "manifest.json").read_bytes()
+    # Git can check out the same JSON with CRLF on Windows and LF on Linux.
+    manifest = (folder / "manifest.json").read_bytes().replace(b"\r\n", b"\n")
     tasks = json.loads(manifest)["tasks"]
     if len(tasks) != COUNT or len({t["seed"] for t in tasks}) != COUNT:
         raise ValueError("Expected 50 distinct task seeds")
