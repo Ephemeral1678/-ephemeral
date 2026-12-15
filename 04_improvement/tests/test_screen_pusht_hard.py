@@ -9,6 +9,19 @@ from screen_pusht_hard import motion, screen
 
 
 class HardScreenTest(unittest.TestCase):
+    def test_disjoint_windows_exclude_shared_endpoints_and_repeated_starts(self):
+        states = np.zeros((1, 104, 5))
+        states[0, :, 0] = np.arange(104)
+        states[0, 26:52, 2:5] = [40, 0, 1]
+        states[0, 52, :5] = states[0, 26, :5]
+        states[0, 103, 2:5] = [40, 0, 1]
+        starts = [states[0, 26]]
+        self.assertEqual(screen(states, [104], starts)[1], [])
+        # Classic intervals [26,51] and [52,77] leave [0,25] and [78,103].
+        states[0, 25, 2:5] = [40, 0, 1]
+        _, rows = screen(states, [104], starts, disjoint_windows=True)
+        self.assertEqual([row["offset"] for row in rows], [0, 78])
+
     def test_wrapped_rotation_and_block_only(self):
         start = np.array([0, 0, 0, 0, np.deg2rad(350)])
         goal = np.array([100, 0, 3, 4, np.deg2rad(10)])
